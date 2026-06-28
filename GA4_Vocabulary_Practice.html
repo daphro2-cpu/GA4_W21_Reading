@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GA4 Vocabulary Practice</title>
+<style>
+:root{
+  --navy:#173b67;
+  --blue:#e8f3ff;
+  --yellow:#fff2a8;
+  --green:#c9f2d5;
+  --red:#ffb1b1;
+  --ink:#203040;
+  --muted:#657487;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  color:var(--ink);
+  background:linear-gradient(180deg,#eef5fc,#f8fbff);
+}
+.app{
+  max-width:1050px;
+  margin:0 auto;
+  padding:24px;
+}
+.hero{
+  background:var(--navy);
+  color:#fff;
+  border-radius:22px;
+  padding:24px 28px;
+  box-shadow:0 12px 28px rgba(23,59,103,.18);
+}
+.hero h1{margin:0 0 6px;font-size:38px}
+.hero p{margin:0;opacity:.92;font-size:18px}
+.progress{
+  margin-top:16px;
+  height:12px;
+  background:rgba(255,255,255,.22);
+  border-radius:99px;
+  overflow:hidden;
+}
+.progress > div{
+  height:100%;
+  width:0%;
+  background:#ffd95f;
+  transition:width .3s ease;
+}
+.nav{
+  display:flex;
+  gap:10px;
+  margin:18px 0;
+  flex-wrap:wrap;
+}
+.nav button{
+  border:0;
+  border-radius:999px;
+  padding:11px 18px;
+  font-weight:800;
+  cursor:pointer;
+  background:#dfeaf7;
+  color:var(--navy);
+}
+.nav button.active{
+  background:var(--navy);
+  color:#fff;
+}
+.panel{
+  background:#fff;
+  border-radius:22px;
+  padding:24px;
+  box-shadow:0 8px 22px rgba(32,48,64,.09);
+  display:none;
+}
+.panel.active{display:block}
+.panel h2{margin-top:0;color:var(--navy)}
+.instructions{color:var(--muted);font-size:17px}
+.match-grid{
+  display:grid;
+  grid-template-columns:1fr 1.5fr;
+  gap:24px;
+}
+.col h3{margin-top:0}
+.match-item{
+  padding:13px 15px;
+  margin:9px 0;
+  border-radius:12px;
+  cursor:pointer;
+  user-select:none;
+  border:2px solid transparent;
+  transition:.18s;
+}
+.word{background:var(--yellow)}
+.definition{background:var(--blue)}
+.match-item.selected{outline:4px solid #f2bd2a}
+.match-item.correct{
+  background:var(--green)!important;
+  cursor:default;
+}
+.match-item.wrong{
+  background:var(--red)!important;
+  animation:shake .32s linear;
+}
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-5px)}
+  75%{transform:translateX(5px)}
+}
+.status{
+  margin-top:16px;
+  padding:13px 16px;
+  border-radius:12px;
+  background:#f1f6fb;
+  font-weight:800;
+}
+.cloze-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:16px;
+  flex-wrap:wrap;
+}
+.timer{
+  font-weight:900;
+  font-size:20px;
+  color:#a22;
+  background:#fff0f0;
+  padding:10px 14px;
+  border-radius:999px;
+}
+.timer.urgent{animation:pulse .7s infinite}
+@keyframes pulse{50%{transform:scale(1.05)}}
+.sentence{
+  margin:24px 0 14px;
+  font-size:25px;
+  line-height:1.5;
+  text-align:center;
+  font-weight:800;
+}
+.answer-slots{
+  min-height:62px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px;
+  margin:18px 0;
+}
+.slot{
+  width:38px;
+  height:48px;
+  border-bottom:4px solid var(--navy);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:26px;
+  font-weight:900;
+}
+.space-slot{
+  width:22px;
+  border-bottom:0;
+}
+.letter-bank{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:10px;
+  min-height:58px;
+}
+.letter-btn{
+  min-width:48px;
+  height:48px;
+  border:0;
+  border-radius:11px;
+  background:var(--yellow);
+  color:var(--ink);
+  font-size:22px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 3px 0 #d6bf4c;
+}
+.letter-btn:disabled{
+  opacity:.28;
+  cursor:default;
+  box-shadow:none;
+}
+.controls{
+  display:flex;
+  justify-content:center;
+  gap:12px;
+  margin-top:20px;
+  flex-wrap:wrap;
+}
+.btn{
+  border:0;
+  border-radius:999px;
+  padding:12px 20px;
+  font-size:16px;
+  font-weight:900;
+  cursor:pointer;
+}
+.primary{background:#238b57;color:#fff}
+.secondary{background:#e7eef7;color:var(--navy)}
+.next{background:#f0b428;color:#2c2c2c}
+.feedback{
+  min-height:54px;
+  margin-top:16px;
+  padding:13px 16px;
+  border-radius:12px;
+  font-weight:800;
+  text-align:center;
+}
+.feedback.good{background:#e2f8e9;color:#176839}
+.feedback.bad{background:#ffe5e5;color:#952626}
+.feedback.info{background:#edf5ff;color:#22538b}
+.verb-card{
+  max-width:760px;
+  margin:0 auto;
+}
+.verb-question{
+  font-size:24px;
+  line-height:1.45;
+  font-weight:800;
+  margin:22px 0;
+}
+.options{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.option{
+  border:2px solid #d6e2ef;
+  background:#fff;
+  border-radius:14px;
+  padding:15px;
+  cursor:pointer;
+  text-align:left;
+  font-size:18px;
+  font-weight:800;
+}
+.option:hover{background:#f6faff}
+.option.selected{border-color:#3b7fc4;background:#eaf4ff}
+.option.correct{border-color:#2d9b5d;background:#e1f7e9}
+.option.wrong{border-color:#d34b4b;background:#ffe5e5}
+.summary{
+  text-align:center;
+  padding:28px;
+}
+.summary h2{font-size:34px}
+.big-score{font-size:52px;font-weight:900;color:var(--navy)}
+.small{color:var(--muted)}
+@media(max-width:760px){
+  .match-grid{grid-template-columns:1fr}
+  .options{grid-template-columns:1fr}
+  .hero h1{font-size:30px}
+  .sentence{font-size:21px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <section class="hero">
+    <h1>GA4 Vocabulary Practice</h1>
+    <p>Meaning → Spelling → Verb Forms</p>
+    <div class="progress"><div id="progressBar"></div></div>
+  </section>
+
+  <div class="nav">
+    <button id="tab1" class="active" onclick="showPart(1)">Part 1: Match</button>
+    <button id="tab2" onclick="showPart(2)">Part 2: Cloze Spelling</button>
+    <button id="tab3" onclick="showPart(3)">Part 3: V1 · V2 · V3</button>
+  </div>
+
+  <section id="part1" class="panel active">
+    <h2>Part 1: Match the Meaning</h2>
+    <p class="instructions">Click a yellow word, then click its blue meaning. A wrong pair flashes red and returns to its original colors.</p>
+    <div class="match-grid">
+      <div class="col">
+        <h3>Words</h3>
+        <div id="wordColumn"></div>
+      </div>
+      <div class="col">
+        <h3>Meanings</h3>
+        <div id="definitionColumn"></div>
+      </div>
+    </div>
+    <div id="matchStatus" class="status">Matched: 0 / 10</div>
+  </section>
+
+  <section id="part2" class="panel">
+    <div class="cloze-top">
+      <div>
+        <h2>Part 2: Cloze Spelling</h2>
+        <p class="instructions">Use the sentence clue. Click the letters to spell the missing word.</p>
+      </div>
+      <div id="timer" class="timer">⏱ 20</div>
+    </div>
+    <div id="clozeCount" class="status">Word 1 / 10</div>
+    <div id="clozeSentence" class="sentence"></div>
+    <div id="answerSlots" class="answer-slots"></div>
+    <div id="letterBank" class="letter-bank"></div>
+    <div class="controls">
+      <button class="btn secondary" onclick="undoLetter()">Undo</button>
+      <button class="btn secondary" onclick="clearLetters()">Clear</button>
+      <button class="btn primary" onclick="checkCloze()">Check</button>
+      <button id="nextClozeBtn" class="btn next" onclick="nextCloze()" style="display:none">Next</button>
+    </div>
+    <div id="clozeFeedback" class="feedback info">You have two chances.</div>
+  </section>
+
+  <section id="part3" class="panel">
+    <div class="verb-card">
+      <h2>Part 3: Choose the Correct Verb Form</h2>
+      <p class="instructions">Choose the correct V1, V2, or V3 form. Some choices are made-up forms or common spelling mistakes.</p>
+      <div id="verbCount" class="status"></div>
+      <div id="verbQuestion" class="verb-question"></div>
+      <div id="verbOptions" class="options"></div>
+      <div class="controls">
+        <button class="btn primary" onclick="checkVerb()">Check</button>
+        <button id="nextVerbBtn" class="btn next" onclick="nextVerb()" style="display:none">Next</button>
+      </div>
+      <div id="verbFeedback" class="feedback info">Choose one answer.</div>
+    </div>
+  </section>
+
+  <section id="summary" class="panel summary">
+    <h2>Practice Complete!</h2>
+    <div id="finalScore" class="big-score"></div>
+    <p id="finalMessage"></p>
+    <button class="btn primary" onclick="location.reload()">Play Again</button>
+  </section>
+</div>
+
+<script>
+const vocab = [
+  {word:"bottle", def:"a container used for water or drinks", sentence:"Put the water in the ________.", explain:"A bottle is a container used to hold liquids."},
+  {word:"string", def:"thin cord used to tie things", sentence:"Use some ________ to tie the box.", explain:"String is a thin cord used for tying things."},
+  {word:"scissors", def:"a tool used to cut paper or material", sentence:"Cut the paper with the ________.", explain:"Scissors are a tool with two blades used for cutting."},
+  {word:"branch", def:"a part of a tree that grows from the trunk", sentence:"The bird is sitting on a ________.", explain:"A branch is a part of a tree that grows from the trunk."},
+  {word:"recycle", def:"use old materials again instead of throwing them away", sentence:"We can ________ old bottles and paper.", explain:"Recycle means to use old materials again."},
+  {word:"measure", def:"find out the size, length, or amount of something", sentence:"Use a ruler to ________ the line.", explain:"Measure means to find out the size or length of something."},
+  {word:"hang", def:"put something up so it is held from above", sentence:"Please ________ the birdhouse from the tree.", explain:"Hang means to put something up so it is held from above."},
+  {word:"blend in", def:"look similar to the things around you", sentence:"The brown bird can ________ with the tree.", explain:"Blend in means to look similar to your surroundings."},
+  {word:"poke", def:"push something quickly with a finger or pointed object", sentence:"Do not ________ the balloon with a pencil.", explain:"Poke means to push quickly with a finger or pointed object."},
+  {word:"camouflage", def:"hide something by making it look like its surroundings", sentence:"Some animals ________ themselves to stay safe.", explain:"Camouflage means to hide by matching the surroundings."}
+];
+
+const verbQuestions = [
+  {prompt:"Which is the V2 form of recycle?", options:["recycled","recycleed","recyclen","recycles"], answer:"recycled", explain:"Recycle is regular. Add -d because it already ends in e."},
+  {prompt:"Which is the V3 form of measure?", options:["measured","measuren","measureed","measought"], answer:"measured", explain:"Measure is regular. V2 and V3 are both measured."},
+  {prompt:"Which is the V2 form of hang?", options:["hung","hanged","hang","hungen"], answer:"hung", explain:"For putting something up, hang → hung → hung."},
+  {prompt:"Which is the V3 form of hang?", options:["hung","hang","hanged","hangeded"], answer:"hung", explain:"For putting something up, the V3 form is hung."},
+  {prompt:"Which is the V2 form of blend in?", options:["blended in","blent in","blend ined","blended"], answer:"blended in", explain:"Blend is regular: blend → blended → blended. Keep the particle in."},
+  {prompt:"Which is the V3 form of poke?", options:["poked","poken","pokeed","pook"], answer:"poked", explain:"Poke is regular. Add -d because it ends in e."},
+  {prompt:"Which is the V2 form of camouflage?", options:["camouflaged","camouflageed","camouflought","camouflagen"], answer:"camouflaged", explain:"Camouflage is regular. Add -d because it ends in e."},
+  {prompt:"Which is the V2 form of cut?", options:["cut","cutted","cat","cutten"], answer:"cut", explain:"Cut is irregular: cut → cut → cut."},
+  {prompt:"Which is the V3 form of draw?", options:["drawn","drew","drawed","drown"], answer:"drawn", explain:"Draw is irregular: draw → drew → drawn."},
+  {prompt:"Which is the V2 form of tie?", options:["tied","tieed","tought","tien"], answer:"tied", explain:"Change the final -ie to -ied: tie → tied → tied."},
+  {prompt:"Which is the V3 form of choose?", options:["chosen","chose","choosed","choosen"], answer:"chosen", explain:"Choose is irregular: choose → chose → chosen."},
+  {prompt:"Which is the V3 form of glue?", options:["glued","gluen","glueed","glought"], answer:"glued", explain:"Glue is regular. Add -d because it ends in e."}
+];
+
+let totalScore = 0;
+const maxScore = vocab.length + vocab.length + verbQuestions.length;
+
+// ---------- helpers ----------
+function shuffled(arr){
+  const copy=[...arr];
+  for(let i=copy.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+function updateProgress(){
+  const pct=Math.round((totalScore/maxScore)*100);
+  document.getElementById("progressBar").style.width=pct+"%";
+}
+function showPart(n){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  document.getElementById("part"+n).classList.add("active");
+  document.getElementById("tab"+n).classList.add("active");
+  if(n===2 && !clozeStarted){ startCloze(); }
+  if(n===3 && !verbStarted){ startVerb(); }
+}
+
+// ---------- Part 1 ----------
+let selectedWord=null;
+let matchedCount=0;
+
+function buildMatch(){
+  const wc=document.getElementById("wordColumn");
+  const dc=document.getElementById("definitionColumn");
+  wc.innerHTML="";
+  dc.innerHTML="";
+
+  shuffled(vocab).forEach(item=>{
+    const el=document.createElement("div");
+    el.className="match-item word";
+    el.textContent=item.word;
+    el.dataset.word=item.word;
+    el.onclick=()=>selectWord(item.word,el);
+    wc.appendChild(el);
+  });
+
+  shuffled(vocab).forEach(item=>{
+    const el=document.createElement("div");
+    el.className="match-item definition";
+    el.textContent=item.def;
+    el.dataset.word=item.word;
+    el.onclick=()=>selectDefinition(item.word,el);
+    dc.appendChild(el);
+  });
+}
+function selectWord(word,el){
+  if(el.classList.contains("correct")) return;
+  document.querySelectorAll(".match-item.word").forEach(x=>x.classList.remove("selected"));
+  selectedWord={word,el};
+  el.classList.add("selected");
+}
+function selectDefinition(word,el){
+  if(!selectedWord || el.classList.contains("correct")) return;
+  const wordEl=selectedWord.el;
+  wordEl.classList.remove("selected");
+
+  if(selectedWord.word===word){
+    wordEl.classList.add("correct");
+    el.classList.add("correct");
+    wordEl.onclick=null;
+    el.onclick=null;
+    matchedCount++;
+    totalScore++;
+    updateProgress();
+    document.getElementById("matchStatus").textContent=`Matched: ${matchedCount} / ${vocab.length}`;
+    if(matchedCount===vocab.length){
+      document.getElementById("matchStatus").textContent="Excellent! Part 1 complete. Open Part 2.";
+    }
+  }else{
+    wordEl.classList.add("wrong");
+    el.classList.add("wrong");
+    setTimeout(()=>{
+      wordEl.classList.remove("wrong");
+      el.classList.remove("wrong");
+    },650);
+  }
+  selectedWord=null;
+}
+
+// ---------- Part 2 ----------
+let clozeStarted=false;
+let clozeIndex=0;
+let clozeAttempts=0;
+let chosenLetters=[];
+let clozeButtons=[];
+let clozeTimer=null;
+let clozeTime=20;
+let clozeLocked=false;
+
+function startCloze(){
+  clozeStarted=true;
+  clozeIndex=0;
+  loadClozeQuestion();
+}
+function loadClozeQuestion(){
+  clearInterval(clozeTimer);
+  clozeAttempts=0;
+  chosenLetters=[];
+  clozeButtons=[];
+  clozeLocked=false;
+  clozeTime=20;
+  document.getElementById("timer").textContent="⏱ 20";
+  document.getElementById("timer").classList.remove("urgent");
+  document.getElementById("clozeCount").textContent=`Word ${clozeIndex+1} / ${vocab.length}`;
+  document.getElementById("clozeSentence").textContent=vocab[clozeIndex].sentence;
+  document.getElementById("clozeFeedback").className="feedback info";
+  document.getElementById("clozeFeedback").textContent="You have two chances.";
+  document.getElementById("nextClozeBtn").style.display="none";
+  buildSlots();
+  buildLetters();
+  startClozeTimer();
+}
+function buildSlots(){
+  const word=vocab[clozeIndex].word;
+  const box=document.getElementById("answerSlots");
+  box.innerHTML="";
+  [...word].forEach(ch=>{
+    const slot=document.createElement("div");
+    slot.className=ch===" " ? "slot space-slot" : "slot";
+    slot.textContent=ch===" " ? " " : "";
+    box.appendChild(slot);
+  });
+}
+function buildLetters(){
+  const raw=vocab[clozeIndex].word.replaceAll(" ","");
+  const bank=document.getElementById("letterBank");
+  bank.innerHTML="";
+  shuffled(raw.split("")).forEach((letter,index)=>{
+    const btn=document.createElement("button");
+    btn.className="letter-btn";
+    btn.textContent=letter;
+    btn.dataset.index=index;
+    btn.onclick=()=>pickLetter(letter,btn);
+    clozeButtons.push(btn);
+    bank.appendChild(btn);
+  });
+}
+function pickLetter(letter,btn){
+  if(clozeLocked || btn.disabled) return;
+  chosenLetters.push({letter,btn});
+  btn.disabled=true;
+  renderSlots();
+}
+function renderSlots(){
+  const word=vocab[clozeIndex].word;
+  const slots=[...document.getElementById("answerSlots").children];
+  let chosenIndex=0;
+  [...word].forEach((ch,i)=>{
+    if(ch===" "){slots[i].textContent=" ";return;}
+    slots[i].textContent=chosenLetters[chosenIndex]?.letter || "";
+    chosenIndex++;
+  });
+}
+function undoLetter(){
+  if(clozeLocked || chosenLetters.length===0) return;
+  const last=chosenLetters.pop();
+  last.btn.disabled=false;
+  renderSlots();
+}
+function clearLetters(){
+  if(clozeLocked) return;
+  chosenLetters.forEach(x=>x.btn.disabled=false);
+  chosenLetters=[];
+  renderSlots();
+}
+function currentSpelling(){
+  return chosenLetters.map(x=>x.letter).join("");
+}
+function checkCloze(){
+  if(clozeLocked) return;
+  const correct=vocab[clozeIndex].word.replaceAll(" ","");
+  if(currentSpelling()===correct){
+    clearInterval(clozeTimer);
+    clozeLocked=true;
+    totalScore++;
+    updateProgress();
+    const fb=document.getElementById("clozeFeedback");
+    fb.className="feedback good";
+    fb.textContent="Correct!";
+    document.getElementById("nextClozeBtn").style.display="inline-block";
+    return;
+  }
+
+  clozeAttempts++;
+  if(clozeAttempts===1){
+    const fb=document.getElementById("clozeFeedback");
+    fb.className="feedback bad";
+    fb.textContent="Not quite. Clear or undo your letters and try one more time.";
+  }else{
+    revealClozeAnswer("Two tries used.");
+  }
+}
+function startClozeTimer(){
+  clozeTimer=setInterval(()=>{
+    clozeTime--;
+    const timer=document.getElementById("timer");
+    timer.textContent="⏱ "+clozeTime;
+    if(clozeTime<=5) timer.classList.add("urgent");
+    if(clozeTime<=0){
+      clearInterval(clozeTimer);
+      revealClozeAnswer("Time’s up.");
+    }
+  },1000);
+}
+function revealClozeAnswer(reason){
+  clozeLocked=true;
+  clearInterval(clozeTimer);
+  const item=vocab[clozeIndex];
+  const fb=document.getElementById("clozeFeedback");
+  fb.className="feedback bad";
+  fb.innerHTML=`${reason}<br><strong>Answer: ${item.word}</strong><br>${item.explain}`;
+  document.getElementById("nextClozeBtn").style.display="inline-block";
+}
+function nextCloze(){
+  clozeIndex++;
+  if(clozeIndex<vocab.length){
+    loadClozeQuestion();
+  }else{
+    clearInterval(clozeTimer);
+    document.getElementById("clozeCount").textContent="Part 2 complete!";
+    document.getElementById("clozeSentence").textContent="Great work. Open Part 3.";
+    document.getElementById("answerSlots").innerHTML="";
+    document.getElementById("letterBank").innerHTML="";
+    document.getElementById("nextClozeBtn").style.display="none";
+    document.getElementById("timer").textContent="✓";
+    document.getElementById("clozeFeedback").className="feedback good";
+    document.getElementById("clozeFeedback").textContent="You finished all 10 cloze spelling questions.";
+  }
+}
+
+// ---------- Part 3 ----------
+let verbStarted=false;
+let verbIndex=0;
+let verbSelected=null;
+let verbLocked=false;
+let verbOrder=[];
+
+function startVerb(){
+  verbStarted=true;
+  verbIndex=0;
+  verbOrder=shuffled(verbQuestions);
+  loadVerbQuestion();
+}
+function loadVerbQuestion(){
+  verbSelected=null;
+  verbLocked=false;
+  const q=verbOrder[verbIndex];
+  document.getElementById("verbCount").textContent=`Question ${verbIndex+1} / ${verbOrder.length}`;
+  document.getElementById("verbQuestion").textContent=q.prompt;
+  document.getElementById("verbFeedback").className="feedback info";
+  document.getElementById("verbFeedback").textContent="Choose one answer.";
+  document.getElementById("nextVerbBtn").style.display="none";
+
+  const box=document.getElementById("verbOptions");
+  box.innerHTML="";
+  shuffled(q.options).forEach(opt=>{
+    const btn=document.createElement("button");
+    btn.className="option";
+    btn.textContent=opt;
+    btn.onclick=()=>{
+      if(verbLocked) return;
+      document.querySelectorAll(".option").forEach(x=>x.classList.remove("selected"));
+      btn.classList.add("selected");
+      verbSelected={value:opt,el:btn};
+    };
+    box.appendChild(btn);
+  });
+}
+function checkVerb(){
+  if(verbLocked || !verbSelected){
+    document.getElementById("verbFeedback").textContent="Choose an answer first.";
+    return;
+  }
+  verbLocked=true;
+  const q=verbOrder[verbIndex];
+  const options=[...document.querySelectorAll(".option")];
+  options.forEach(btn=>{
+    if(btn.textContent===q.answer) btn.classList.add("correct");
+  });
+
+  const fb=document.getElementById("verbFeedback");
+  if(verbSelected.value===q.answer){
+    verbSelected.el.classList.add("correct");
+    totalScore++;
+    updateProgress();
+    fb.className="feedback good";
+    fb.textContent="Correct! "+q.explain;
+  }else{
+    verbSelected.el.classList.add("wrong");
+    fb.className="feedback bad";
+    fb.textContent="Not correct. "+q.explain;
+  }
+  document.getElementById("nextVerbBtn").style.display="inline-block";
+}
+function nextVerb(){
+  verbIndex++;
+  if(verbIndex<verbOrder.length){
+    loadVerbQuestion();
+  }else{
+    finishGame();
+  }
+}
+function finishGame(){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("active"));
+  document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));
+  const summary=document.getElementById("summary");
+  summary.classList.add("active");
+  document.getElementById("finalScore").textContent=`${totalScore} / ${maxScore}`;
+  let msg="Keep practicing the words you missed.";
+  if(totalScore===maxScore) msg="Perfect score!";
+  else if(totalScore>=Math.ceil(maxScore*.85)) msg="Excellent work!";
+  else if(totalScore>=Math.ceil(maxScore*.7)) msg="Good job!";
+  document.getElementById("finalMessage").textContent=msg;
+  document.getElementById("progressBar").style.width="100%";
+}
+
+buildMatch();
+updateProgress();
+</script>
+</body>
+</html>
